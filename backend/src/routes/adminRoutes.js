@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const adminController_1 = require("../controllers/adminController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const adminMiddleware_1 = require("../middleware/adminMiddleware");
+const router = (0, express_1.Router)();
+router.use(authMiddleware_1.authMiddleware, adminMiddleware_1.adminMiddleware);
+router.get('/users', adminController_1.AdminController.listUsers);
+router.post('/users/balance', adminController_1.AdminController.updateUserBalance);
+router.get('/logs', adminController_1.AdminController.getAllDeviceLogs);
+router.get('/stats', adminController_1.AdminController.getDashboardStats);
+router.post('/packages', adminController_1.AdminController.createCreditPackage);
+router.put('/packages/:id', adminController_1.AdminController.updateCreditPackage);
+exports.default = router;

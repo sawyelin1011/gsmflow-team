@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const gatewayController_1 = require("../controllers/gatewayController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const hmacMiddleware_1 = require("../middleware/hmacMiddleware");
+const router = (0, express_1.Router)();
+router.post('/unlock', authMiddleware_1.authMiddleware, hmacMiddleware_1.hmacMiddleware, gatewayController_1.GatewayController.requestUnlock);
+router.post('/verify', authMiddleware_1.authMiddleware, gatewayController_1.GatewayController.verifyToken);
+exports.default = router;

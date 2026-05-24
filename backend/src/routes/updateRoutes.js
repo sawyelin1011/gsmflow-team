@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const updateController_1 = require("../controllers/updateController");
+const authMiddleware_1 = require("../middleware/authMiddleware");
+const adminMiddleware_1 = require("../middleware/adminMiddleware");
+const router = (0, express_1.Router)();
+router.get('/latest', updateController_1.UpdateController.getLatestVersion);
+router.post('/releases', authMiddleware_1.authMiddleware, adminMiddleware_1.adminMiddleware, updateController_1.UpdateController.addRelease);
+exports.default = router;

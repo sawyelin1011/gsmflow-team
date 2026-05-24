@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+**/node_modules/
+**/obj/
+**/bin/
+
+# Build outputs
+dist/
+**/dist/
+.next/
+out/
+build/
+*.so
+test_apple
+TestUnisoc
+
+# Environment and Logs
+.env
+.env.*
+*.log
+npm-debug.log*
+yarn-debug.log*
+.pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Misc
+.vercel
+*.tsbuildinfo
+
+# Keep releases folder but maybe not all large zips? 
+# The task said include it if appropriate. 
+# It's small (156KB), so we'll allow it.
+!releases/gsmflow-client-v1.0.zip
